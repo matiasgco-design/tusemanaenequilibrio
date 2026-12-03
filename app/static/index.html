@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e38">
+  <meta name="description" content="Una agenda semanal para organizar tus proyectos, tus planes y el tiempo para ti.">
+  <title>Semana · Tu tiempo, en equilibrio</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3m-10 3h3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C8 2 2 8 5 15s15 6 15-12ZM3 21 15 9"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Ir a la agenda</a>
+  <button id="sidebar-shade" class="sidebar-shade" aria-label="Cerrar menú" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Navegación y filtros">
+    <a class="brand" href="/" aria-label="Semana, inicio"><span class="brand-icon"><svg><use href="#i-calendar"/></svg></span>semana<span class="brand-dot">.</span></a>
+    <div class="workspace"><span class="workspace-avatar">S</span><div><strong>Mi espacio</strong><span>Un día a la vez</span></div><svg class="icon"><use href="#i-leaf"/></svg></div>
+    <div class="section-label">TU ORGANIZACIÓN</div>
+    <nav class="main-nav" aria-label="Vistas de agenda">
+      <button class="nav-item active" data-view="week"><svg class="icon"><use href="#i-calendar"/></svg>Agenda semanal<span class="nav-active-dot"></span></button>
+      <button class="nav-item" data-view="list"><svg class="icon"><use href="#i-list"/></svg>Lista de eventos</button>
+    </nav>
+    <section class="mini-calendar" aria-label="Selector de fecha">
+      <div class="mini-calendar-top"><strong id="mini-month"></strong><div class="mini-controls"><button class="icon-button" id="mini-prev" aria-label="Mes anterior"><svg class="icon"><use href="#i-left"/></svg></button><button class="icon-button" id="mini-next" aria-label="Mes siguiente"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+      <div class="mini-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div id="mini-days" class="mini-days"></div>
+    </section>
+    <section class="category-section" aria-labelledby="categories-title">
+      <div class="section-label" id="categories-title">MIS CATEGORÍAS <button id="reset-filters" class="text-button" title="Activar todas las categorías">Todas</button></div>
+      <div id="category-filters"></div>
+    </section>
+    <div class="sidebar-bottom"><div class="gentle-note"><svg class="icon"><use href="#i-spark"/></svg><strong>También agenda tiempo para ti.</strong><p>Una buena semana tiene espacio para lo que importa.</p></div><div class="personal-space"><span class="personal-avatar">YO</span><div><strong>Tu agenda personal</strong><span>Todo empieza con un plan</span></div></div></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div class="breadcrumb"><button id="menu-button" class="icon-button mobile-menu" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button><svg class="icon breadcrumb-icon"><use href="#i-grid"/></svg><span>Mi espacio</span><span class="breadcrumb-separator">/</span><strong>Agenda semanal</strong></div><div class="topbar-right"><span id="connection-state" class="connection-state">Conectando…</span><span id="today-label" class="today-label"></span><span class="topbar-avatar" aria-hidden="true">YO</span></div></header>
+    <main id="main" tabindex="-1">
+      <section class="page-heading"><div><p class="eyebrow">TU TIEMPO, BIEN INVERTIDO</p><h1>Tu semana, en equilibrio<span>.</span></h1><p class="subtitle">Organiza tus planes. Haz espacio para lo que importa.</p></div><button id="new-event" class="button button-primary"><svg class="icon"><use href="#i-plus"/></svg>Nuevo evento<span class="key-hint">N</span></button></section>
+      <section class="week-summary" aria-label="Resumen de la semana"><div class="summary-item"><span class="summary-icon summary-mint"><svg class="icon"><use href="#i-calendar"/></svg></span><div><span class="summary-label">Eventos esta semana</span><strong id="stat-events">—</strong></div><span class="summary-caption" id="stat-days">Todo a su tiempo</span></div><div class="summary-item"><span class="summary-icon summary-lilac"><svg class="icon"><use href="#i-clock"/></svg></span><div><span class="summary-label">Tiempo planificado</span><strong id="stat-hours">—</strong></div><span class="summary-caption">Con intención</span></div><div class="summary-item"><span class="summary-icon summary-peach"><svg class="icon"><use href="#i-check"/></svg></span><div><span class="summary-label">Eventos completados</span><strong id="stat-completed">—</strong></div><span class="progress-ring" id="progress-ring"><span id="stat-percent">0%</span></span></div></section>
+      <section class="agenda-panel" aria-label="Agenda semanal">
+        <div class="agenda-toolbar"><div class="period-controls"><h2 id="period-title"></h2><div class="week-navigation"><button id="prev-week" class="icon-button" aria-label="Semana anterior"><svg class="icon"><use href="#i-left"/></svg></button><button id="next-week" class="icon-button" aria-label="Semana siguiente"><svg class="icon"><use href="#i-right"/></svg></button></div><button id="go-today" class="button button-small button-outline">Hoy</button></div><div class="view-toggle" role="group" aria-label="Vista de agenda"><button data-view="week" class="active" aria-pressed="true"><svg class="icon"><use href="#i-calendar"/></svg>Semana</button><button data-view="list" aria-pressed="false"><svg class="icon"><use href="#i-list"/></svg>Lista</button></div></div>
+        <div class="agenda-subtoolbar"><p id="period-range"></p><div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar en esta semana…" maxlength="100" aria-label="Buscar eventos en la semana"><kbd>/</kbd></div></div>
+        <div id="demo-notice" class="demo-notice" hidden><span><svg class="icon"><use href="#i-spark"/></svg>Un poco de inspiración: estos son eventos de ejemplo.</span><button id="clear-demo" class="text-button">Quitar ejemplos</button></div>
+        <div id="load-error" class="load-error" role="alert" hidden><span>No pudimos cargar tu agenda.</span><button id="retry-load" class="button button-small button-outline">Reintentar</button></div>
+        <div id="filter-description" class="filter-description" aria-live="polite"></div>
+        <div id="calendar-scroll" class="calendar-scroll"><div id="week-calendar" class="week-calendar" aria-label="Calendario de siete días"></div></div>
+        <div id="list-view" class="list-view" hidden></div>
+        <div class="agenda-footer"><span class="footer-hint"><svg class="icon"><use href="#i-plus"/></svg>Haz clic en un espacio libre para crear un evento</span><button id="export-week" class="text-button export-button"><svg class="icon"><use href="#i-download"/></svg>Exportar semana</button></div>
+      </section>
+      <footer class="page-footer"><span>Menos prisa. Más propósito.</span><span>Hecho para tu día a día <svg class="icon"><use href="#i-leaf"/></svg></span></footer>
+    </main>
+  </div>
+  <dialog id="event-dialog" class="event-dialog" aria-labelledby="dialog-title">
+    <form id="event-form"><div class="dialog-top"><span class="dialog-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><button type="button" id="close-dialog" class="icon-button" aria-label="Cerrar formulario"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="eyebrow">UN ESPACIO EN TU SEMANA</p><h2 id="dialog-title">Un nuevo plan</h2><p class="dialog-subtitle">Dale un lugar a lo que quieres hacer.</p>
+      <label for="event-title">Nombre del evento <span aria-hidden="true">*</span></label><input id="event-title" name="title" placeholder="¿Qué tienes en mente?" required maxlength="120" autocomplete="off">
+      <div class="form-row"><div><label for="event-date">Fecha <span aria-hidden="true">*</span></label><input id="event-date" name="date" type="date" required min="1900-01-01" max="9998-12-31"></div><div><label for="event-category">Categoría</label><div class="select-wrap"><select id="event-category" name="category"><option value="trabajo">Trabajo</option><option value="personal">Personal</option><option value="estudio">Estudio</option><option value="bienestar">Bienestar</option></select><svg class="icon"><use href="#i-down"/></svg></div></div></div>
+      <div class="form-row"><div><label for="event-start">Desde <span aria-hidden="true">*</span></label><input id="event-start" name="start_time" type="time" value="09:00" required></div><div><label for="event-end">Hasta <span aria-hidden="true">*</span></label><input id="event-end" name="end_time" type="time" value="10:00" required></div></div>
+      <label for="event-location">Lugar <span class="optional">opcional</span></label><input id="event-location" name="location" placeholder="Un lugar, una videollamada…" maxlength="180">
+      <label for="event-notes">Notas <span class="optional">opcional</span></label><textarea id="event-notes" name="notes" rows="3" placeholder="Los detalles que no quieres olvidar" maxlength="2000"></textarea>
+      <label class="completed-field" for="event-completed"><input type="checkbox" id="event-completed" name="completed"><span>Marcar como completado</span></label>
+      <p id="overlap-note" class="overlap-note" hidden><svg class="icon"><use href="#i-clock"/></svg>Este horario coincide con otro evento. Puedes guardar ambos.</p>
+      <p id="form-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="delete-event" class="button button-danger" hidden><svg class="icon"><use href="#i-trash"/></svg>Eliminar</button><div class="dialog-save-actions"><button type="button" id="cancel-event" class="button button-outline">Cancelar</button><button type="submit" id="save-event" class="button button-primary">Crear evento</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="button button-outline">Cancelar</button><button id="confirm-accept" class="button button-danger-solid">Eliminar</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

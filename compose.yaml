@@ -1,0 +1,21 @@
+services:
+  agenda:
+    build: .
+    ports:
+      - "127.0.0.1:8020:8000"
+    environment:
+      AGENDA_DB_PATH: /data/agenda.sqlite3
+      AGENDA_SEED_DEMO: "1"
+    volumes:
+      - agenda-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  agenda-data:
